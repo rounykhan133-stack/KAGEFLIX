@@ -119,7 +119,7 @@ private fun KageflixApp() {
                         if (!searching) search = ""
                     }, onSearchChange = { search = it })
                     val filtered = catalogue.filter {
-                        (tab == "Home" || tab == "My List" || it.type == tab.dropLast(1)) &&
+                        (tab == "Home" || tab == "My List" || (tab == "Movies" && it.type == "Movie") || (tab == "Series" && it.type == "Series")) &&
                             (tab != "My List" || saved.contains(it.name)) &&
                             (it.name.contains(search, true) || it.genre.contains(search, true))
                     }
